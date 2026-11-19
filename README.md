@@ -137,5 +137,5 @@ Your high score, volume and music setting are stored in a small file in your hom
 
 ## Credits
 
-Created by **[your name]** for **[course name]**.
+Created by **Me** for **Object-Oriented Programming**.
 All art, sounds and music are original and generated in code.
