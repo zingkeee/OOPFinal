@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Stormrunner</title>
+  <style>html, body { height: 100%; margin: 0; }</style>
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+  <p id="message">Loading Stormrunner...</p>
+  <script type="module">
+    const message = document.getElementById("message");
+    try {
+      await cheerpjInit({ version: 11, javaProperties: ["user.home=/files"] });
+      message.hidden = true;
+      cheerpjCreateDisplay(-1, -1, document.body);
+      const jar = new URL("Stormrunner.jar", document.baseURI);
+      await cheerpjRunJar("/app" + jar.pathname);
+    } catch (error) {
+      message.hidden = false;
+      message.textContent = "Could not start Stormrunner: " + error.message;
+    }
+  </script>
+</body>
+</html>
